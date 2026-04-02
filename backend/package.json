@@ -1,0 +1,27 @@
+{
+  "name": "govt-job-accumulator-backend",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#config": "./config/index.js",
+    "#database": "./database/index.js",
+    "#scraping": "./scraping/index.js",
+    "#shared": "./shared/index.js"
+  },
+  "scripts": {
+    "dev:api": "node --env-file=.env api/index.js",
+    "dev:ingest": "node --env-file=.env ingestion/index.js",
+    "scrape:once": "node --env-file=.env ingestion/index.js --once",
+    "db:migrate": "node --env-file=.env database/migrate.js",
+    "db:reset": "node --env-file=.env database/reset.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "express": "^5.1.0",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
